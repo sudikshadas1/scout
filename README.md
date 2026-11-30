@@ -23,6 +23,8 @@ Prop footage checks the camera, zones, vote and gate. It is not used to report a
 
 **E1b is finalized for the prototype.** It is a YOLO26n detector trained at 640 pixels on Caltech Camera Traps and ENA24. Deploy its NCNN export at **416 pixels** on the **Raspberry Pi 5**, with a **0.35 cat cutoff**, **0.50 for every other class**, and a **3-of-5** vote. Physical integration and final evaluation are pending.
 
+**Why 416 on the Pi 5?** The team originally chose a smaller input to reduce inference work on the Pi 3. A square 416 input contains about 58% fewer pixels than 640, giving the vote more time to collect qualifying frames. The actual Pi 3 speedup was unmeasured. On the Pi 5, 416 remains the demo default because it has the strongest recorded result under SCOUT's single-frame trap rule. The older 640 run scored cat boxes alone.
+
 | Model and operating point | Cat recall | Animal false-positive rate |
 | --- | ---: | ---: |
 | **E1b, frozen (0.35 / 0.50)** | **69.7% (145/208)** | **4.0% (9/225)** |
@@ -159,13 +161,19 @@ results/     one folder per run (metrics kept, weights git-ignored)
    ```bash
    scp YOUR_GT_USERNAME@login-ice.pace.gatech.edu:~/scout/results/E1b/weights/best.pt ./best.pt
    yolo export model=best.pt format=ncnn imgsz=416
-   cp best.pt e1b_640.pt
-   yolo export model=e1b_640.pt format=ncnn imgsz=640
-   tar -czf e1b-ncnn-416-and-640.tar.gz best_ncnn_model e1b_640_ncnn_model
+   tar -czf e1b-416-ncnn.tar.gz best_ncnn_model
    ```
 
-3. Back up `best.pt` and share the archive with Keshav and Sowmiyan through team storage. Include the SCOUT commit used for the handoff. Keep weights and exports outside Git.
-4. Henry copies the archive back to PACE, extracts both folders into `~/scout`, and scores both exports on the fixed validation sample. From `~/scout`, submit both jobs.
+3. Back up `best.pt` and send the 416 archive to Keshav and Sowmiyan immediately through team storage. Include the SCOUT commit used for the handoff. Keep weights and exports outside Git.
+4. **Optional after handoff.** If comparison work can run without delaying integration, export 640 separately on the laptop.
+
+   ```bash
+   cp best.pt e1b_640.pt
+   yolo export model=e1b_640.pt format=ncnn imgsz=640
+   tar -czf e1b-640-ncnn.tar.gz e1b_640_ncnn_model
+   ```
+
+   Share the 640 archive separately. For comparison, copy both archives to PACE, extract them into `~/scout`, and submit both jobs from there.
 
    ```bash
    sbatch training/slurm/run.sbatch python training/score_pipeline.py \
@@ -189,12 +197,11 @@ results/     one folder per run (metrics kept, weights git-ignored)
    cd ~/scout
    git switch main
    git pull --ff-only
-   tar -xzf e1b-ncnn-416-and-640.tar.gz
+   tar -xzf e1b-416-ncnn.tar.gz
    python3 -m venv --system-site-packages .venv
    source .venv/bin/activate
    python -m pip install -r requirements-pi.txt
    python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
-   python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
    ```
 
    If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time.
@@ -204,12 +211,20 @@ results/     one folder per run (metrics kept, weights git-ignored)
    ```bash
    python -m edge.draw_zones --image mounted_camera.jpg
    mkdir -p logs
-   # Run one command per session. Stop and re-arm before switching models.
    python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-416.log
+   ```
+
+3. Rehearse and record a backup at 416. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) and report the actual count. Target at least 90% correct gate actions, zero doorway reports of a cat inside, and a decision under five seconds.
+
+4. **Optional mounted comparison.** If 640 is ready without delaying the demo, stop the 416 session and run these commands from the same Pi checkout with the camera, zones, lighting, photos and plate conditions fixed.
+
+   ```bash
+   tar -xzf e1b-640-ncnn.tar.gz
+   python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
    python -m edge.run_trap --model e1b_640_ncnn_model --imgsz 640 --plate 2>&1 | tee logs/trap-640.log
    ```
 
-3. Start with the same staged cases for both sizes. Keep the camera position, zones, photos, lighting and plate conditions fixed. Share both benchmark CSVs and gate outcomes with CV. Keep 416 as the demo default unless 640 improves validation recall at a comparable animal false-positive rate below 5% and meets mounted-trap timing. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) on the selected setup. Target at least 90% correct gate actions, zero doorway reports of a cat inside, and a decision under five seconds.
+   Keep 416 unless 640 improves recall at a comparable animal false-positive rate below 5% and meets mounted timing. If the team switches, complete the staged-trial plan on the selected setup.
 
 ### Mounted quality check with photos and weights
 
