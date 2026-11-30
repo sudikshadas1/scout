@@ -1,0 +1,29 @@
+{
+ "name": "E7",
+ "weights_start": "yolo26n.pt",
+ "map50": 0.7288331261336425,
+ "map50_95": 0.4595397523784427,
+ "curve": {
+  "epochs_run": 53,
+  "best_epoch": 28,
+  "best_map50_95": 0.4595,
+  "gain_last_window": -0.0009,
+  "still_improving": false,
+  "train_minutes": 234.1
+ },
+ "args": {
+  "name": "E7",
+  "weights": "yolo26n.pt",
+  "data_yaml": "/home/hice1/hpoulin3/scratch/scout_data/scout_e7.yaml",
+  "imgsz": 640,
+  "epochs": 80,
+  "patience": 25,
+  "batch": 16,
+  "workers": 4,
+  "device": "0",
+  "cls": 0.5,
+  "mosaic": 1.0,
+  "close_mosaic": 10,
+  "export_imgsz": 416
+ }
+}

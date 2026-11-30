@@ -1,19 +1,14 @@
 """Times every stage (capture, detector, aggregation, gate) on the Pi or a laptop and writes a CSV.
 
-Purpose: E6, the speed test on the Pi 3 (plan sections 9 and 11). Measures what the Raspberry Pi 3 can run. The vote needs 3 frames inside the 5 s decision limit, so one
-         frame, camera included, must take under about 1.6 s (0.67 s for the 2 s aim). This sets the model and imgsz.
-Status:  Written; tested on a laptop with --source. Not yet run on the Pi 3.
-Later stages (still to add or change):
-  - First run on the Pi 3: E1b (NCNN) at 416, then 320 if too slow. This decides the picture size and whether E3 fits.
-  - Rerun with our trained model at the chosen size.
-  - Phase 2a: a recording script for trap footage can reuse the Camera class here (not written yet).
+Purpose: E6 measures capture-to-report performance with the frozen E1b NCNN export at 416 pixels.
+Status:  The benchmark is ready for the mounted Raspberry Pi 5 camera. Record median and p95 before reporting latency.
 
 Stages logged per frame: capture, detector (preprocess / inference / postprocess), vision
 aggregation, gate controller, total. Writes a CSV and prints median / p95 in milliseconds.
 
-Convert on a laptop or PACE, not on the Pi 3 (it has only 1 GB of memory), then copy the folder over:
+Convert on a laptop or PACE, not on the Pi 5, then copy the folder over:
     python -m edge.bench --model best.pt --export ncnn --imgsz 416
-On the Pi 3 (add --source some_cat.jpg to test before the camera is ready):
+On the Pi 5 (add --source some_cat.jpg to test before the camera is ready):
     python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200
 Anywhere, with a test image:
     python -m edge.bench --model yolo26n.pt --source some_cat.jpg --runs 50
@@ -62,7 +57,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="yolo26n.pt")
     ap.add_argument("--export", choices=["ncnn", "none"], default="none",
-                    help="export .pt to NCNN first (on a laptop or PACE, then copy the folder to the Pi 3)")
+                    help="export .pt to NCNN first (on a laptop or PACE, then copy the folder to the Pi 5)")
     ap.add_argument("--imgsz", type=int, default=416)
     ap.add_argument("--source", help="image file instead of the Pi camera")
     ap.add_argument("--camera", type=int, default=0)
@@ -76,7 +71,7 @@ def main() -> None:
         from ultralytics import YOLO
         model_path = YOLO(model_path).export(format="ncnn", imgsz=args.imgsz)
         if not args.source and importlib.util.find_spec("picamera2") is None:
-            print(f"exported {model_path}; copy it to the Pi 3 and time it there")
+            print(f"exported {model_path}; copy it to the Pi 5 and time it there")
             return
     detector = Detector(model_path, imgsz=args.imgsz)
     cam = Camera(args.source, index=args.camera)

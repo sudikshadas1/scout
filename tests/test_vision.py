@@ -63,6 +63,17 @@ def test_cat_in_doorway_never_counts():
     assert not r.cat_in_trap and r.animal_in_doorway
 
 
+def test_doorway_clears_previous_cat_votes():
+    v = VisionAggregator.from_config()
+    for _ in range(v.K):
+        r = v.update([CAT_IN])
+    assert r.cat_in_trap
+
+    r = v.update([CAT_DOOR])
+    assert r.animal_in_doorway and not r.cat_in_trap and r.cat_hits == 0
+    assert not v.update([CAT_IN]).cat_in_trap
+
+
 def test_non_cat_is_reported_not_decided():
     v = make()
     r = v.update([CAT_IN, RACCOON])
@@ -82,8 +93,10 @@ def test_bad_config():
 
 def test_config_file_loads():
     v = VisionAggregator.from_config()
-    assert v.N == 5 and 1 <= v.K <= v.N and v.thr["raccoon"] == 0.4
-    assert v.thr["cat"] < 0.5  # cat cutoff chosen from training/vote_sim.py, not the 0.5 default
+    assert (v.K, v.N) == (3, 5)
+    assert v.thr == dict.fromkeys(
+        ("raccoon", "opossum", "squirrel", "dog", "other_animal", "person"), 0.5
+    ) | {"cat": 0.35}
     assert json.load(open("edge/vision_config.json"))["trap_zone"]
 
 

@@ -1,0 +1,29 @@
+{
+ "name": "E9",
+ "weights_start": "yolo26n.pt",
+ "map50": 0.7537004069026244,
+ "map50_95": 0.47631070243059453,
+ "curve": {
+  "epochs_run": 49,
+  "best_epoch": 24,
+  "best_map50_95": 0.4752,
+  "gain_last_window": 0.0073,
+  "still_improving": false,
+  "train_minutes": 160.8
+ },
+ "args": {
+  "name": "E9",
+  "weights": "yolo26n.pt",
+  "data_yaml": "data/scout_pace.yaml",
+  "imgsz": 640,
+  "epochs": 80,
+  "patience": 25,
+  "batch": 16,
+  "workers": 4,
+  "device": "0",
+  "cls": 1.0,
+  "mosaic": 1.0,
+  "close_mosaic": 10,
+  "export_imgsz": 416
+ }
+}

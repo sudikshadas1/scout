@@ -76,7 +76,7 @@ def main() -> None:
     ap.add_argument("--model", default="yolo26n.pt")
     ap.add_argument("--imgsz", type=int, default=416)
     ap.add_argument("--source", help="image file instead of the Pi camera")
-    ap.add_argument("--fps", type=float, default=5.0, help="upper limit; the Pi 3 may run slower")
+    ap.add_argument("--fps", type=float, default=5.0, help="upper limit for the capture and inference loop")
     ap.add_argument("--frames", type=int, default=None)
     ap.add_argument("--plate", action="store_true")
     args = ap.parse_args()
