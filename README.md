@@ -151,24 +151,39 @@ results/     one folder per run (metrics kept, weights git-ignored)
 
 ## Deploy and integrate on Raspberry Pi 5
 
-1. Export the frozen checkpoint on a laptop or PACE and copy the complete NCNN folder to the Pi as `best_ncnn_model/`. Keep the checkpoint and export outside Git.
+### Henry and Sudiksha — get the model from PACE and hand it off
+
+1. Henry confirms that `~/scout/results/E1b/weights/best.pt` exists on PACE. If it is in another teammate's account, have that teammate copy it to approved team storage.
+2. On a laptop with PACE access and Ultralytics installed, run the following from a fresh working directory. Replace the username with the account that has access to the checkpoint.
 
    ```bash
-   yolo export model=results/E1b/weights/best.pt format=ncnn imgsz=416
+   scp YOUR_GT_USERNAME@login-ice.pace.gatech.edu:~/scout/results/E1b/weights/best.pt ./best.pt
+   yolo export model=best.pt format=ncnn imgsz=416
+   tar -czf e1b-416-ncnn.tar.gz best_ncnn_model
    ```
 
-2. On 64-bit Raspberry Pi OS, use a Pi 5 camera cable and mount the camera in its final position. Install the runtime and benchmark the actual camera.
+3. Back up `best.pt` and send Keshav and Sowmiyan the archive through team storage. Include E1b, 416 pixels, and the SCOUT commit used for the handoff. Keep both model artifacts outside Git. If time allows, check the export on the fixed 500-image validation sample before the demo.
+
+### Keshav and Sowmiyan — install and run on the Pi
+
+1. On 64-bit Raspberry Pi OS, clone the repo or update the existing checkout to `main`. Copy the archive to `~/scout/` before extracting it. Connect the camera with the Pi 5 cable and mount it in its final position.
 
    ```bash
+   # Clone once if ~/scout does not exist.
+   git clone https://github.com/sudikshadas1/scout.git ~/scout
+   cd ~/scout
+   git switch main
+   git pull --ff-only
+   tar -xzf e1b-416-ncnn.tar.gz
    python3 -m venv --system-site-packages .venv
    source .venv/bin/activate
-   pip install -r requirements-pi.txt
+   python -m pip install -r requirements-pi.txt
    python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench.csv
    ```
 
-   Record the median and p95 total frame time. Three consecutive valid frames need roughly 1.67 s per frame or faster to fit within 5 s. Missed frames, startup and hardware response can add time, so measure the real staged response as well.
+   If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time.
 
-3. Draw the zones on a frame from the mounted camera. The checked-in polygons are placeholders. The hardware team connects `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`. The checked-in plate hook always returns false and the actuator hook only logs.
+2. Wire and verify `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`; the checked-in plate hook returns false and the actuator hook only logs. Use a frame from the mounted camera to replace the placeholder zones. Keep the frozen cutoffs and vote.
 
    ```bash
    python -m edge.draw_zones --image mounted_camera.jpg
@@ -176,7 +191,7 @@ results/     one folder per run (metrics kept, weights git-ignored)
    python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-session.log
    ```
 
-4. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) using the reserved tablet photos. Target at least 90% correct actions and zero doorway reports of a cat inside.
+3. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) using the reserved tablet photos. Target at least 90% correct actions, zero doorway reports of a cat inside, and a decision under five seconds. Share the benchmark CSV, trial log and a recorded demo run with CV.
 
 ### Mounted quality check with photos and weights
 
