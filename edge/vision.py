@@ -1,9 +1,8 @@
 """Runs the detector on each frame and turns detections into a VisionReport (cat in trap? animal in doorway? non-cat?).
 
 Purpose: The model team's whole on-device output. It reports what it sees; it never decides to close the gate.
-Status:  Done and tested (tests/test_vision.py). Detector runs with stock or trained weights.
+Status:  E1b at 416 pixels is the frozen deployment model. The aggregator loads its settings from vision_config.json.
 Later stages (still to add or change):
-  - Phase 2a: swap in our trained NCNN model; set thresholds from eval.py's threshold sweep.
   - Phase 2b: real trap and doorway zones go in vision_config.json once the camera is mounted.
   - If we add a second camera, the aggregator needs to merge two detection lists per tick.
 
@@ -152,7 +151,10 @@ class VisionAggregator:
         in_door = bool(self.door) and any(box_touches(d.box, self.door) for d in live)
 
         cats = [d for d in live if d.cls == "cat" and box_grounded_in(d.box, self.trap)]
-        self.window.append(max(cats, key=lambda d: d.conf) if cats else None)
+        if in_door:
+            self.reset()
+        else:
+            self.window.append(max(cats, key=lambda d: d.conf) if cats else None)
         hits = [d for d in self.window if d is not None]
 
         return VisionReport(

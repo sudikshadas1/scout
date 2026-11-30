@@ -1,6 +1,6 @@
 # SCOUT: Smart Cat Observation & Unmanned Trap
 
-An edge-AI add-on for humane live traps used in Trap-Neuter-Return (TNR). A camera and a **Raspberry Pi 3** recognize what enters the trap, and the gate closes only for a cat that is fully inside. Everything runs on the Pi, with no Wi-Fi needed.
+An edge-AI add-on for humane live traps used in Trap-Neuter-Return (TNR). A camera and a **Raspberry Pi 5** recognize what enters the trap, and the gate closes only for a cat that is fully inside. Everything runs on the Pi, with no Wi-Fi needed.
 
 **CS 4605 Mobile & Ubiquitous Computing · Fall 2026 · Group 29**
 Mentor: Christine Taylor · Model team: Sudiksha Das, Henry Poulin · Hardware team: Keshav Sheth, Sowmiyan Nattamai Vijayakumar
@@ -15,25 +15,24 @@ No live animals are trapped this semester.
 | --- | --- | --- |
 | Model accuracy | Held-out public camera-trap pictures from unseen locations | **At least 75%** of cats caught (aiming for 80%), **under 5%** of other animals called cats (as low as possible) |
 | Trap trials | Staged with props (stuffed animals, tablet photos) | Gate closes for cat props and stays open for non-cat props, decision < 5 s, never reports "cat in trap" while the cat is in the doorway |
-| Compute | The Raspberry Pi 3 itself, no Wi-Fi or outside computing | Vote finishes inside the 5 s limit (aim 2 s), and the model fits in 1 GB of RAM |
+| Compute | The Raspberry Pi 5 itself, no Wi-Fi or outside computing | Camera-to-decision time under 5 s (aim under 2 s) |
 
 Prop footage checks the camera, zones, vote and gate. It is not used to report accuracy.
 
-### Compute limit: Raspberry Pi 3
+## Status (November 30, 2026)
 
-Every model and setting has to run on the Pi 3. A better score that the Pi 3 can't run in time doesn't count.
+**Frozen model: E1b**, a YOLO26n detector trained at 640 pixels on Caltech Camera Traps and ENA24. Deploy its NCNN export at **416 pixels** on the **Raspberry Pi 5**, with a **0.35 cat cutoff**, **0.50 for every other class**, and a **3-of-5** vote. The extra compute on the Pi 5 does not change the validated input size.
 
-- **Time per frame:** a 3-of-5 vote needs at least 3 frames, so one frame, camera included, must take under about 1.6 s to meet the 5 s limit, or 0.67 s to meet the 2 s aim.
-- **Memory:** the model and its software have to fit in 1 GB of RAM.
-- **Not measured yet:** we have no Pi 3 numbers. `edge/bench.py` sets the model, the picture size and the real frame rate.
+| Model and operating point | Cat recall | Animal false-positive rate |
+| --- | ---: | ---: |
+| **E1b, frozen (0.35 / 0.50)** | **69.7% (145/208)** | **4.0% (9/225)** |
+| E1b, highest recall under 5% (0.25 / 0.50) | 70.7% (147/208) | 4.9% (11/225) |
+| E9, higher classification loss (0.10 / 0.50) | 62.0% (129/208) | 4.9% (11/225) |
+| E7, added Wellington cats (0.10 / 0.60) | 59.6% (124/208) | 4.0% (9/225) |
 
-## Status (Oct 30)
+These are single-frame scores from the same 500 public validation pictures at unseen camera locations, using the 416-pixel trap rule with class filtering and a non-cat veto. The animal rate excludes 67 empty frames. At the frozen setting, one empty frame also triggered a cat call (1/67), for 10/292 false positives across all non-cat images. The frozen setting gives up two cat detections to avoid two animal false positives and falls 11 cats short of the 75% recall target. E7 reaches 60.1% at 4.4% in the sweep with a 0.05 cat cutoff, below the deployed detector's 0.10 confidence floor.
 
-- **Model:** best run is **E1b**, with **67.8%** of cats caught and **4.9%** of other animals called cats (cutoff 0.35, at 640 pixels), the best it reaches under the 5% goal. That is 15 cats short of 75%. It finds an animal in 92% of cat pictures, and most of its misses are wrong labels. These scores aren't at the trap's 416 pixels yet.
-- **Hardware:** the tabletop prototype is built. Next is programming the Pi 3 and setting it up on the trap. No Pi 3 speed number yet.
-- **Gate decision:** the gate stays open while armed and closes only when the camera reports a cat in the trap **and** the pressure plate is pressed.
-
-Experiment results, the improvement plan and how runs are evaluated are in the **[CV model update](docs/CV_MODEL_UPDATE.md)**.
+The validation sweep does not measure mounted-camera zones, frame voting, servo behavior, or NCNN performance. The held-out test score, Pi 5 latency, and physical staged-trial results are pending verification. See the [CV evidence and experiment history](docs/CV_MODEL_UPDATE.md) and [team freeze notes](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.14twr6brwq3i).
 
 ## How it works
 
@@ -61,9 +60,9 @@ flowchart LR
     end
 ```
 
-1. **Wake:** the PIR sensor detects motion and the camera starts. The frame rate is whatever the Pi 3 can sustain (at most 5 fps; not measured yet).
+1. **Wake:** the PIR sensor detects motion and the running camera supplies frames to the inference loop, capped at 5 fps by default.
 2. **Detect:** YOLO labels each animal as cat, raccoon, opossum, squirrel, dog, other animal or person.
-3. **Vote:** a cat counts as "in trap" only if it is in the trap zone in 3 of the last 5 frames. If one box gets two labels, only the clearly stronger one counts.
+3. **Vote:** the filter drops a weaker label for overlapping boxes when the confidence gap is at least 0.10. Close calls retain both labels. A cat box adds a vote when its bottom edge is inside the trap zone. A detection in the doorway clears the vote history. Three votes in the last five frames are required to report a cat inside.
 4. **Decide:** the gate controller combines the vision report, the pressure plate and its safety rules (non-cat cooldown, doorway check, faults).
 
 Vote, cutoffs and zones are set in `edge/vision_config.json`.
@@ -108,7 +107,7 @@ python -m edge.stub --script c,c,c,c,c            # closes on frame 3
 python -m edge.stub --script c,c,r,c,c            # raccoon -> cooldown, stays open
 python -m edge.stub --script c,c,c,c,p --plate    # closes only when plate pressed
 python -m edge.stub --interactive
-python -m edge.stub --trials 50                   # 50 random scored trials
+python -m edge.stub --trials 50                   # 50 simulated trials
 ```
 
 ## Code map
@@ -148,69 +147,43 @@ docs/        CV model update
 results/     one folder per run (metrics kept, weights git-ignored)
 ```
 
-## Running experiments on PACE ICE
+## Deploy and integrate on Raspberry Pi 5
 
-Training and scoring run on PACE, where the data and GPUs are. Always submit jobs with `sbatch`, not on the login node. The plan and how runs are compared are in the [CV model update](docs/CV_MODEL_UPDATE.md).
+1. Export the frozen checkpoint on a laptop or PACE and copy the complete NCNN folder to the Pi as `best_ncnn_model/`. Keep the checkpoint and export outside Git.
 
-**1. Set up once**:
+   ```bash
+   yolo export model=results/E1b/weights/best.pt format=ncnn imgsz=416
+   ```
 
-```bash
-git clone https://github.com/sudikshadas1/scout.git && cd scout
-bash training/slurm/setup_env.sh
-sbatch training/slurm/smoke_test.sbatch        # checks the GPU
-sbatch training/slurm/data.sbatch              # labels, picture list, downloads
-sbatch training/slurm/run.sbatch python data/validate_dataset.py   # after the data job finishes
-sed "s#~/scratch#$HOME/scratch#" data/scout.yaml > data/scout_pace.yaml   # not in git; training reads it
-```
+2. On 64-bit Raspberry Pi OS, use a Pi 5 camera cable and mount the camera in its final position. Install the runtime and benchmark the actual camera.
 
-**2. Get the latest code:**
+   ```bash
+   python3 -m venv --system-site-packages .venv
+   source .venv/bin/activate
+   pip install -r requirements-pi.txt
+   python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench.csv
+   ```
 
-```bash
-ssh <gt-username>@login-ice.pace.gatech.edu    # on the GT VPN if off campus
-cd ~/scout && git pull
-```
+   Record the median and p95 total frame time. Three consecutive valid frames need roughly 1.67 s per frame or faster to fit within 5 s. Missed frames, startup and hardware response can add time, so measure the real staged response as well.
 
-**3. Submit a run.** Run the first two rows in order. Each job's output goes to `logs/`.
+3. Draw the zones on a frame from the mounted camera. The checked-in polygons are placeholders. The hardware team connects `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`. The checked-in plate hook always returns false and the actuator hook only logs.
 
-| Run | What it does | Command |
-| --- | --- | --- |
-| Wellington data | Downloads the E7 data and new eval set | `sbatch training/slurm/e7_data.sbatch` |
-| Score E1b | E1b at the trap's 416 pixels | `sbatch training/slurm/eval_pace.sbatch E1b 500 416` |
-| E7 | Adds Wellington data | `sbatch --time=12:00:00 -J scout-E7 training/slurm/train_pace.sbatch E7 --epochs 80 --patience 25 --data-yaml ~/scratch/scout_data/scout_e7.yaml` |
-| E8 | Crop check, using E1b's scores | `sbatch training/slurm/e8_crop.sbatch` |
-| E9 | Higher classification loss | `sbatch -J scout-E9 training/slurm/train_pace.sbatch E9 --cls 1.0 --epochs 80 --patience 25` |
-| E3 | Bigger model, if the Pi 3 speed test allows | `sbatch -J scout-E3 training/slurm/train_pace.sbatch E3 --weights yolo26s.pt --epochs 80 --patience 25` |
-| E4 | Black-and-white training (make the copies first) | `sbatch training/slurm/run.sbatch python data/make_grayscale.py --data ~/scratch/scout_data`, then `sbatch -J scout-E4 training/slurm/train_pace.sbatch E4 --epochs 80 --patience 25 --data-yaml ~/scratch/scout_data/scout_gray.yaml`. Score it on the grayscale copy too (see the CV model update) |
-| E10 | Training at 416, if E1b drops at 416 | `sbatch -J scout-E10 training/slurm/train_pace.sbatch E10 --imgsz 416 --epochs 80 --patience 25` |
+   ```bash
+   python -m edge.draw_zones --image mounted_camera.jpg
+   mkdir -p logs
+   python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-session.log
+   ```
 
-E7 is estimated at about 9.5 hours, and training jobs default to 8. Training can't resume after a time-out, so if PACE refuses the longer time, use `--epochs 60`. It adds 3,000 cats by default; watch raccoon and opossum false positives, because Wellington has neither animal.
+4. Stage at least 50 prop trials. Check that a cat fully inside with the plate pressed closes the gate. Check that a cat without plate pressure, a cat in the doorway, a non-cat with the plate pressed, an empty trap, and a camera fault all keep it open. Record expected action, observed action, response time and whether vision ever reported a doorway prop as inside. Reset and re-arm between trials as needed. The target is at least 90% correct actions with zero doorway reports of a cat inside. Use real-animal validation pictures for the model score.
 
-**4. Score every finished detector run** the same way. E8 scores itself.
+## Frozen holdout evaluation
+
+If the team confirms that the test split is still untouched, run this once on PACE using the frozen NCNN export. Read only the `trap` row at cat 0.35 / non-cat 0.50 in `results/FINAL_test/pipeline_sweep.csv`. Record that result without re-selecting cutoffs.
 
 ```bash
-sbatch training/slurm/eval_pace.sbatch <run> 500 416
+sbatch training/slurm/run.sbatch python training/score_pipeline.py \
+  --model /path/to/best_ncnn_model --data "$HOME/scratch/scout_data" \
+  --split test --n 0 --seed 4605 --imgsz 416 --batch 1 --name FINAL_test
 ```
 
-This writes `results/<run>_eval416`, `_analysis416` and `_pipeline416`, plus `_wct416` once the Wellington data exists.
-
-**5. Check on jobs and bring results back.** PACE has no GitHub login, so commit from a laptop. Weights stay on PACE.
-
-```bash
-squeue -u $USER                                # on PACE
-tail -f logs/<job-name>-<job-id>.out           # on PACE
-scp -r <gt-username>@login-ice.pace.gatech.edu:~/scout/results/<folder> results/   # on your laptop
-```
-
-Past runs are kept as they were run: `e0.sbatch`, `e1_*.sbatch`, `e1b_eval.sbatch`, `e1c_eval.sbatch`, `e2.sbatch` and `seen.sbatch`. The seen-location score is a reported limitation, because no unseen cat pictures remain at the training cameras.
-
-## Setting up the Pi 3 (hardware team)
-
-Install 64-bit Raspberry Pi OS first, because Ultralytics needs it. The CV team gives you `best_ncnn_model`, converted on a laptop or PACE, not on the Pi 3.
-
-```bash
-python3 -m venv --system-site-packages .venv && source .venv/bin/activate
-pip install -r requirements-pi.txt
-python -m edge.stub --interactive
-python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200   # E6; try --imgsz 320 if too slow
-python -m edge.run_trap --model best_ncnn_model --plate
-```
+The historical experiment plan and validation commands are in the [CV model update](docs/CV_MODEL_UPDATE.md).

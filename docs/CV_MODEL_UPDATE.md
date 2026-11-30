@@ -1,6 +1,22 @@
 # SCOUT CV model update
 
-Experiment results, what limits the model, the plan to improve it, and how runs are evaluated. Updated Oct 30. The [README](../README.md) has the code map and setup. No model has improved yet: E7–E10 are written, not run.
+## November 30 freeze
+
+Deploy E1b (YOLO26n) as NCNN at 416 pixels on the Raspberry Pi 5. Use cat confidence 0.35, confidence 0.50 for all other classes, and a 3-of-5 vote. See the [integration guide](../README.md#deploy-and-integrate-on-raspberry-pi-5) and the [CV Team Updates freeze entry](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.v4dz5yaavs9r).
+
+The 416-pixel single-frame trap-rule sweeps share the 500-image validation sample. Each cell lists cat recall / animal false-positive rate / false-positive rate including empty frames. Non-cat confidence is 0.50 in both columns.
+
+| Run | Cat cutoff 0.05 | Cat cutoff 0.25 |
+| --- | --- | --- |
+| [E1b](../results/E1b_pipeline416/pipeline_sweep.csv) | 73.1% / 6.7% / 6.2% | 70.7% / 4.9% / 4.1% |
+| [E7](../results/E7_pipeline416/pipeline_sweep.csv) | 56.7% / 4.0% / 3.1% | 52.4% / 1.3% / 1.0% |
+| [E9](../results/E9_pipeline416/pipeline_sweep.csv) | 63.9% / 5.8% / 4.5% | 58.7% / 4.0% / 3.1% |
+
+The frozen E1b row has 145/208 cats (69.7%), 9/225 animal false positives (4.0%), and 1/67 empty-frame false positives. E1b at 0.25 catches 147 cats with 11 animal false positives. E9 peaks at 129 cats under the limit. E7 peaks at 125 in the raw sweep, or 124 with cutoffs at or above the detector's 0.10 confidence floor.
+
+The 416-pixel CSVs contain aggregate single-frame results. E1b's historical 640-pixel miss analysis below shows that class confusion accounted for 47 of 64 misses at cutoff 0.25. Species-level results, day/night results, and clip-level vote performance at the frozen setting are unverified. E7 ran 53 epochs in 234.1 minutes and E9 ran 49 in 160.8 minutes. The E1b summary records an 80-epoch training setting with no elapsed time.
+
+## October 30 results and experiment plan
 
 ## Results so far
 
