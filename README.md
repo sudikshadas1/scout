@@ -176,6 +176,24 @@ results/     one folder per run (metrics kept, weights git-ignored)
 
 4. Stage at least 50 prop trials. Check that a cat fully inside with the plate pressed closes the gate. Check that a cat without plate pressure, a cat in the doorway, a non-cat with the plate pressed, an empty trap, and a camera fault all keep it open. Record expected action, observed action, response time and whether vision ever reported a doorway prop as inside. Reset and re-arm between trials as needed. The target is at least 90% correct actions with zero doorway reports of a cat inside. Use real-animal validation pictures for the model score.
 
+### Optional 640-pixel Pi 5 comparison
+
+Keep `best_ncnn_model/` as the frozen 416-pixel export. To prepare a 640-pixel candidate, export the same E1b checkpoint at 640 from a separate working directory so the exporter cannot overwrite the 416 folder. Copy the full 640 export folder to the Pi as `e1b_640_ncnn_model/`.
+
+```bash
+# Run from a separate directory containing a copy of E1b's best.pt.
+yolo export model=best.pt format=ncnn imgsz=640
+```
+
+Run both benchmarks with the mounted camera, the same lighting and the same config. Keep the CSVs separate.
+
+```bash
+python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
+python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
+```
+
+Before switching deployment sizes, score both exports on the same 500-image validation sample (`--split val --n 500 --seed 4605 --batch 1`) with `training/score_pipeline.py`. Compare the `trap` row at cat 0.35 / non-cat 0.50 and keep the held-out test for the final choice. Use 640 only if it improves recall at a comparable animal false-positive rate below 5% and meets the mounted-trap timing target.
+
 ## Frozen holdout evaluation
 
 If the team confirms that the test split is still untouched, run this once on PACE using the frozen NCNN export. Read only the `trap` row at cat 0.35 / non-cat 0.50 in `results/FINAL_test/pipeline_sweep.csv`. Record that result without re-selecting cutoffs.
