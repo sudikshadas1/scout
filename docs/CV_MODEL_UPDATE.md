@@ -4,6 +4,8 @@
 
 Deploy E1b (YOLO26n) as NCNN at 416 pixels on the Raspberry Pi 5. Use cat confidence 0.35, confidence 0.50 for all other classes, and a 3-of-5 vote. See the [integration guide](../README.md#deploy-and-integrate-on-raspberry-pi-5) and the [CV Team Updates freeze entry](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.v4dz5yaavs9r).
 
+E1b trained at 640. The team chose 416 for the original Pi 3 compute budget because it processes about 58% fewer input pixels. That speed rationale was never benchmarked on the Pi 3. On the Pi 5, the measured 416 trap-rule result supports the demo default. The older 640 result used cat-box scoring. Hand off 416 first and run a matched 640 comparison only if it fits around integration.
+
 The 416-pixel single-frame trap-rule sweeps share the 500-image validation sample. Each cell lists cat recall / animal false-positive rate / false-positive rate including empty frames. Non-cat confidence is 0.50 in both columns.
 
 | Run | Cat cutoff 0.05 | Cat cutoff 0.25 |
