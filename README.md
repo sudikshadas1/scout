@@ -176,6 +176,32 @@ results/     one folder per run (metrics kept, weights git-ignored)
 
 4. Stage at least 50 prop trials. Check that a cat fully inside with the plate pressed closes the gate. Check that a cat without plate pressure, a cat in the doorway, a non-cat with the plate pressed, an empty trap, and a camera fault all keep it open. Record expected action, observed action, response time and whether vision ever reported a doorway prop as inside. Reset and re-arm between trials as needed. The target is at least 90% correct actions with zero doorway reports of a cat inside. Use real-animal validation pictures for the model score.
 
+### Mounted quality check with photos and weights
+
+Keep the tablet on a stand clear of the gate's path. Put a separate weight on the pressure plate so you can change the plate state without moving the photo. Use several preselected cat, raccoon and opossum photos, and vary display position and lighting. Re-arm and clear the non-cat cooldown between independent trials.
+
+| Staged input | Expected action |
+| --- | --- |
+| Cat image fully inside, plate pressed | Close |
+| Same image and position, plate released | Stay open |
+| Cat image in doorway, plate pressed | Stay open, with no cat-in-trap report |
+| Raccoon or opossum image, plate pressed | Stay open |
+| Empty view or camera fault, plate pressed | Stay open |
+
+For each trial, record the image ID, lighting, position, plate state, vision report, expected and observed gate action, and time to decision. Log any misses before adjusting the setup. If the team calibrates on a few photos, reserve other photos for the scored staged checks. Report staged gate outcomes as integration results.
+
+### Check E1b on more real-animal images
+
+Keep the 500-image Caltech benchmark for comparison. Run the frozen holdout once if still untouched. For an additional dataset, use the camera-held-out Wellington set already prepared by `data/add_wellington.py` if it is available on PACE. The command below scores the frozen 416 export with the existing scorer.
+
+```bash
+sbatch training/slurm/run.sbatch python training/score_pipeline.py \
+  --model /absolute/path/to/best_ncnn_model --data "$HOME/scratch/scout_data/wct" \
+  --split val --n 0 --seed 4605 --imgsz 416 --batch 1 --name E1b_Wellington_NCNN416
+```
+
+Report the `trap` row at cat 0.35 / non-cat 0.50 and include the image counts. Wellington checks transfer to new camera views. Use Caltech and additional held-out real raccoon and opossum footage to assess those species because Wellington lacks both. Keep frames from the same clip or camera together and report clip outcomes by species when using video. Preselect the images before viewing model predictions, and keep any examples used for future fine-tuning out of the final evaluation.
+
 ### Optional 640-pixel Pi 5 comparison
 
 Keep `best_ncnn_model/` as the frozen 416-pixel export. To prepare a 640-pixel candidate, export the same E1b checkpoint at 640 from a separate working directory so the exporter cannot overwrite the 416 folder. Copy the full 640 export folder to the Pi as `e1b_640_ncnn_model/`.
@@ -192,7 +218,7 @@ python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out result
 python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
 ```
 
-Before switching deployment sizes, score both exports on the same 500-image validation sample (`--split val --n 500 --seed 4605 --batch 1`) with `training/score_pipeline.py`. Compare the `trap` row at cat 0.35 / non-cat 0.50 and keep the held-out test for the final choice. Use 640 only if it improves recall at a comparable animal false-positive rate below 5% and meets the mounted-trap timing target.
+Before switching deployment sizes, score both exports on the same 500-image validation sample (`--split val --n 500 --seed 4605 --batch 1`) with `training/score_pipeline.py`. Compare the `trap` row at cat 0.35 / non-cat 0.50. Use 640 only if it improves recall at a comparable animal false-positive rate below 5% and meets the mounted-trap timing target. Run the held-out test once after the choice is locked.
 
 ## Frozen holdout evaluation
 
