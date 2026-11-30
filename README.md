@@ -5,7 +5,7 @@ An edge-AI add-on for humane live traps used in Trap-Neuter-Return (TNR). A came
 **CS 4605 Mobile & Ubiquitous Computing · Fall 2026 · Group 29**
 Mentor: Christine Taylor · Model team: Sudiksha Das, Henry Poulin · Hardware team: Keshav Sheth, Sowmiyan Nattamai Vijayakumar
 
-Design docs: [SCOUT - Research/Notes](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit) (High Level Plan, CV Model, Code Base Guide, CV Team Updates, Hardware Notes tabs). "Plan section N" in code comments means the CV Model tab.
+Team schedule and owners are in [Final Week](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.dp6j221snlvb). Use the [Demo & Testing Plan](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) for photo filenames, trial order, and user testing.
 
 ### Success criteria
 
@@ -19,20 +19,22 @@ No live animals are trapped this semester.
 
 Prop footage checks the camera, zones, vote and gate. It is not used to report accuracy.
 
-## Status (November 30, 2026)
+## Model freeze and readiness
 
-**Frozen model: E1b**, a YOLO26n detector trained at 640 pixels on Caltech Camera Traps and ENA24. Deploy its NCNN export at **416 pixels** on the **Raspberry Pi 5**, with a **0.35 cat cutoff**, **0.50 for every other class**, and a **3-of-5** vote. The extra compute on the Pi 5 does not change the validated input size.
+**E1b is finalized for the prototype.** It is a YOLO26n detector trained at 640 pixels on Caltech Camera Traps and ENA24. Deploy its NCNN export at **416 pixels** on the **Raspberry Pi 5**, with a **0.35 cat cutoff**, **0.50 for every other class**, and a **3-of-5** vote. Physical integration and final evaluation are pending.
 
 | Model and operating point | Cat recall | Animal false-positive rate |
 | --- | ---: | ---: |
 | **E1b, frozen (0.35 / 0.50)** | **69.7% (145/208)** | **4.0% (9/225)** |
 | E1b, highest recall under 5% (0.25 / 0.50) | 70.7% (147/208) | 4.9% (11/225) |
-| E9, higher classification loss (0.10 / 0.50) | 62.0% (129/208) | 4.9% (11/225) |
-| E7, added Wellington cats (0.10 / 0.60) | 59.6% (124/208) | 4.0% (9/225) |
 
-These are single-frame scores from the same 500 public validation pictures at unseen camera locations, using the 416-pixel trap rule with class filtering and a non-cat veto. The animal rate excludes 67 empty frames. At the frozen setting, one empty frame also triggered a cat call (1/67), for 10/292 false positives across all non-cat images. The frozen setting gives up two cat detections to avoid two animal false positives and falls 11 cats short of the 75% recall target. E7 reaches 60.1% at 4.4% in the sweep with a 0.05 cat cutoff, below the deployed detector's 0.10 confidence floor.
+These single-frame scores use the same 500 public validation pictures from unseen camera locations and the 416-pixel trap rule. The frozen setting gives up two cat detections to avoid two animal false positives and falls 11 cats short of the 75% recall target. One of 67 empty frames triggered a cat call. See the [full experiment results](docs/CV_MODEL_UPDATE.md).
 
-The validation sweep does not measure mounted-camera zones, frame voting, servo behavior, or NCNN performance. The held-out test score, Pi 5 latency, and physical staged-trial results are pending verification. See the [CV evidence and experiment history](docs/CV_MODEL_UPDATE.md) and [team freeze notes](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.14twr6brwq3i).
+**Next for the demo**
+
+1. CV retrieves E1b from PACE, exports it at 416, and hands the full NCNN folder to hardware.
+2. Hardware mounts and wires the trap. Both teams calibrate zones, benchmark the Pi 5, and complete the staged trials.
+3. The team pilots user testing and records a backup demo. CV runs the held-out evaluation once after confirming the split is untouched.
 
 ## How it works
 
@@ -174,7 +176,7 @@ results/     one folder per run (metrics kept, weights git-ignored)
    python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-session.log
    ```
 
-4. Stage at least 50 prop trials. Check that a cat fully inside with the plate pressed closes the gate. Check that a cat without plate pressure, a cat in the doorway, a non-cat with the plate pressed, an empty trap, and a camera fault all keep it open. Record expected action, observed action, response time and whether vision ever reported a doorway prop as inside. Reset and re-arm between trials as needed. The target is at least 90% correct actions with zero doorway reports of a cat inside. Use real-animal validation pictures for the model score.
+4. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) using the reserved tablet photos. Target at least 90% correct actions and zero doorway reports of a cat inside.
 
 ### Mounted quality check with photos and weights
 
@@ -189,6 +191,12 @@ Keep the tablet on a stand clear of the gate's path. Put a separate weight on th
 | Empty view or camera fault, plate pressed | Stay open |
 
 For each trial, record the image ID, lighting, position, plate state, vision report, expected and observed gate action, and time to decision. Log any misses before adjusting the setup. If the team calibrates on a few photos, reserve other photos for the scored staged checks. Report staged gate outcomes as integration results.
+
+## Future steps
+
+1. Use misses on additional real images and clips to identify which species, lighting or camera views need work.
+2. Test one training change at a time. Start with fine-tuning E1b on targeted real-animal images while retaining representative examples from the original class mix.
+3. Promote a candidate only when it improves recall at a comparable animal false-positive rate below 5% and meets the mounted Pi timing target. Keep the original validation benchmark and hold out entire cameras or clips.
 
 ### Check E1b on more real-animal images
 
