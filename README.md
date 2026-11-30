@@ -159,26 +159,42 @@ results/     one folder per run (metrics kept, weights git-ignored)
    ```bash
    scp YOUR_GT_USERNAME@login-ice.pace.gatech.edu:~/scout/results/E1b/weights/best.pt ./best.pt
    yolo export model=best.pt format=ncnn imgsz=416
-   tar -czf e1b-416-ncnn.tar.gz best_ncnn_model
+   cp best.pt e1b_640.pt
+   yolo export model=e1b_640.pt format=ncnn imgsz=640
+   tar -czf e1b-ncnn-416-and-640.tar.gz best_ncnn_model e1b_640_ncnn_model
    ```
 
-3. Back up `best.pt` and send Keshav and Sowmiyan the archive through team storage. Include E1b, 416 pixels, and the SCOUT commit used for the handoff. Keep both model artifacts outside Git. If time allows, check the export on the fixed 500-image validation sample before the demo.
+3. Back up `best.pt` and share the archive with Keshav and Sowmiyan through team storage. Include the SCOUT commit used for the handoff. Keep weights and exports outside Git.
+4. Henry copies the archive back to PACE, extracts both folders into `~/scout`, and scores both exports on the fixed validation sample. From `~/scout`, submit both jobs.
+
+   ```bash
+   sbatch training/slurm/run.sbatch python training/score_pipeline.py \
+     --model "$PWD/best_ncnn_model" --data "$HOME/scratch/scout_data" \
+     --split val --n 500 --seed 4605 --imgsz 416 --batch 1 --name E1b_NCNN_val416
+   sbatch training/slurm/run.sbatch python training/score_pipeline.py \
+     --model "$PWD/e1b_640_ncnn_model" --data "$HOME/scratch/scout_data" \
+     --split val --n 500 --seed 4605 --imgsz 640 --batch 1 --name E1b_NCNN_val640
+   ```
+
+   Compare the `trap` row at cat 0.35 / other classes 0.50 in each `results/<name>/pipeline_sweep.csv`. Share recall and animal false positives as counts and percentages.
 
 ### Keshav and Sowmiyan — install and run on the Pi
 
 1. On 64-bit Raspberry Pi OS, clone the repo or update the existing checkout to `main`. Copy the archive to `~/scout/` before extracting it. Connect the camera with the Pi 5 cable and mount it in its final position.
 
    ```bash
-   # Clone once if ~/scout does not exist.
-   git clone https://github.com/sudikshadas1/scout.git ~/scout
+   if [ ! -d ~/scout/.git ]; then
+     git clone https://github.com/sudikshadas1/scout.git ~/scout
+   fi
    cd ~/scout
    git switch main
    git pull --ff-only
-   tar -xzf e1b-416-ncnn.tar.gz
+   tar -xzf e1b-ncnn-416-and-640.tar.gz
    python3 -m venv --system-site-packages .venv
    source .venv/bin/activate
    python -m pip install -r requirements-pi.txt
-   python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench.csv
+   python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
+   python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
    ```
 
    If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time.
@@ -188,10 +204,12 @@ results/     one folder per run (metrics kept, weights git-ignored)
    ```bash
    python -m edge.draw_zones --image mounted_camera.jpg
    mkdir -p logs
-   python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-session.log
+   # Run one command per session. Stop and re-arm before switching models.
+   python -m edge.run_trap --model best_ncnn_model --imgsz 416 --plate 2>&1 | tee logs/trap-416.log
+   python -m edge.run_trap --model e1b_640_ncnn_model --imgsz 640 --plate 2>&1 | tee logs/trap-640.log
    ```
 
-3. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) using the reserved tablet photos. Target at least 90% correct actions, zero doorway reports of a cat inside, and a decision under five seconds. Share the benchmark CSV, trial log and a recorded demo run with CV.
+3. Start with the same staged cases for both sizes. Keep the camera position, zones, photos, lighting and plate conditions fixed. Share both benchmark CSVs and gate outcomes with CV. Keep 416 as the demo default unless 640 improves validation recall at a comparable animal false-positive rate below 5% and meets mounted-trap timing. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) on the selected setup. Target at least 90% correct gate actions, zero doorway reports of a cat inside, and a decision under five seconds.
 
 ### Mounted quality check with photos and weights
 
@@ -225,27 +243,9 @@ sbatch training/slurm/run.sbatch python training/score_pipeline.py \
 
 Report the `trap` row at cat 0.35 / non-cat 0.50 and include the image counts. Wellington checks transfer to new camera views. Use Caltech and additional held-out real raccoon and opossum footage to assess those species because Wellington lacks both. Keep frames from the same clip or camera together and report clip outcomes by species when using video. Preselect the images before viewing model predictions, and keep any examples used for future fine-tuning out of the final evaluation.
 
-### Optional 640-pixel Pi 5 comparison
-
-Keep `best_ncnn_model/` as the frozen 416-pixel export. To prepare a 640-pixel candidate, export the same E1b checkpoint at 640 from a separate working directory so the exporter cannot overwrite the 416 folder. Copy the full 640 export folder to the Pi as `e1b_640_ncnn_model/`.
-
-```bash
-# Run from a separate directory containing a copy of E1b's best.pt.
-yolo export model=best.pt format=ncnn imgsz=640
-```
-
-Run both benchmarks with the mounted camera, the same lighting and the same config. Keep the CSVs separate.
-
-```bash
-python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
-python -m edge.bench --model e1b_640_ncnn_model --imgsz 640 --runs 200 --out results/pi5_bench_640.csv
-```
-
-Before switching deployment sizes, score both exports on the same 500-image validation sample (`--split val --n 500 --seed 4605 --batch 1`) with `training/score_pipeline.py`. Compare the `trap` row at cat 0.35 / non-cat 0.50. Use 640 only if it improves recall at a comparable animal false-positive rate below 5% and meets the mounted-trap timing target. Run the held-out test once after the choice is locked.
-
 ## Frozen holdout evaluation
 
-If the team confirms that the test split is still untouched, run this once on PACE using the frozen NCNN export. Read only the `trap` row at cat 0.35 / non-cat 0.50 in `results/FINAL_test/pipeline_sweep.csv`. Record that result without re-selecting cutoffs.
+After locking the deployment size, confirm the test split is still untouched and run this once on PACE. The command shows the default 416 export. If 640 was selected, change both the model folder to `e1b_640_ncnn_model` and `--imgsz` to `640` before submitting. Read only the `trap` row at cat 0.35 / non-cat 0.50 in `results/FINAL_test/pipeline_sweep.csv`.
 
 ```bash
 sbatch training/slurm/run.sbatch python training/score_pipeline.py \
