@@ -32,11 +32,7 @@ Prop footage checks the camera, zones, vote and gate. It is not used to report a
 
 These single-frame scores use the same 500 public validation pictures from unseen camera locations and the 416-pixel trap rule. The frozen setting gives up two cat detections to avoid two animal false positives and falls 11 cats short of the 75% recall target. One of 67 empty frames triggered a cat call. See the [full experiment results](docs/CV_MODEL_UPDATE.md).
 
-**Next for the demo**
-
-1. CV retrieves E1b from PACE, exports it at 416, and hands the full NCNN folder to hardware.
-2. Hardware mounts and wires the trap. Both teams calibrate zones, benchmark the Pi 5, and complete the staged trials.
-3. The team pilots user testing and records a backup demo. CV runs the held-out evaluation once after confirming the split is untouched.
+Start with the [PACE-to-Pi handoff](#deploy-and-integrate-on-raspberry-pi-5).
 
 ## How it works
 
@@ -204,9 +200,9 @@ results/     one folder per run (metrics kept, weights git-ignored)
    python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
    ```
 
-   If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time.
+   If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time. The benchmark does not measure physical plate or servo response, so record the actual decision time during staged trials.
 
-2. Wire and verify `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`; the checked-in plate hook returns false and the actuator hook only logs. Use a frame from the mounted camera to replace the placeholder zones. Keep the frozen cutoffs and vote.
+2. Wire and verify `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`. The checked-in plate hook returns false and the actuator hook only logs. Capture `mounted_camera.jpg` from the mounted camera and draw the zones in a graphical session. If using a laptop for zone drawing, copy the updated `edge/vision_config.json` back to the Pi checkout. Keep the frozen cutoffs and vote.
 
    ```bash
    python -m edge.draw_zones --image mounted_camera.jpg
@@ -225,20 +221,6 @@ results/     one folder per run (metrics kept, weights git-ignored)
    ```
 
    Keep 416 unless 640 improves recall at a comparable animal false-positive rate below 5% and meets mounted timing. If the team switches, complete the staged-trial plan on the selected setup.
-
-### Mounted quality check with photos and weights
-
-Keep the tablet on a stand clear of the gate's path. Put a separate weight on the pressure plate so you can change the plate state without moving the photo. Use several preselected cat, raccoon and opossum photos, and vary display position and lighting. Re-arm and clear the non-cat cooldown between independent trials.
-
-| Staged input | Expected action |
-| --- | --- |
-| Cat image fully inside, plate pressed | Close |
-| Same image and position, plate released | Stay open |
-| Cat image in doorway, plate pressed | Stay open, with no cat-in-trap report |
-| Raccoon or opossum image, plate pressed | Stay open |
-| Empty view or camera fault, plate pressed | Stay open |
-
-For each trial, record the image ID, lighting, position, plate state, vision report, expected and observed gate action, and time to decision. Log any misses before adjusting the setup. If the team calibrates on a few photos, reserve other photos for the scored staged checks. Report staged gate outcomes as integration results.
 
 ## Future steps
 
