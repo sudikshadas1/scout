@@ -1,0 +1,219 @@
+image,truth,passes_rules,expected_confidence,cat_trigger,all_detections,relative_path
+cct__591e4203-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8462,True,cat:0.846,cats/all/cct__591e4203-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587eedda-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8383,True,cat:0.838,cats/all/cct__587eedda-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f2963d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.839,True,cat:0.839,cats/all/cct__58f2963d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5935a769-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8342,True,cat:0.834,cats/all/cct__5935a769-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58bea73b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.837,True,cat:0.837,cats/all/cct__58bea73b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59420ef5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8295,True,cat:0.830,cats/all/cct__59420ef5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58945fb2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8009,True,cat:0.801,cats/all/cct__58945fb2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5874d535-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8254,True,cat:0.825,cats/all/cct__5874d535-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ff0d3f-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8253,True,cat:0.825,cats/all/cct__58ff0d3f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ede2ec-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8266,True,cat:0.827,cats/all/cct__58ede2ec-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5906f1aa-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8184,True,cat:0.818,cats/all/cct__5906f1aa-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5897b212-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8149,True,cat:0.815,cats/all/cct__5897b212-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59452d26-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8186,True,cat:0.819,cats/all/cct__59452d26-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__589461fe-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8317,True,cat:0.832,cats/all/cct__589461fe-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58df6940-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.825,True,cat:0.825,cats/all/cct__58df6940-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58fa5d8a-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8089,True,cat:0.809,cats/all/cct__58fa5d8a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587d407d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8043,True,cat:0.804,cats/all/cct__587d407d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59f5fca4-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7964,True,cat:0.796,cats/all/cct__59f5fca4-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59452c1f-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8072,True,cat:0.807,cats/all/cct__59452c1f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58c97b65-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8041,True,cat:0.804,cats/all/cct__58c97b65-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cca88e-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7978,True,cat:0.798,cats/all/cct__58cca88e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__585a6500-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7997,True,cat:0.800,cats/all/cct__585a6500-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592de359-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.8022,True,cat:0.802,cats/all/cct__592de359-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f73cf3-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7979,True,cat:0.798,cats/all/cct__58f73cf3-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ff0e2a-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7867,True,cat:0.787,cats/all/cct__58ff0e2a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59e5e02a-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7983,True,cat:0.798,cats/all/cct__59e5e02a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5935a82c-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7988,True,cat:0.799,cats/all/cct__5935a82c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59a62c87-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7834,True,cat:0.783,cats/all/cct__59a62c87-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__585a650e-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7877,True,cat:0.788,cats/all/cct__585a650e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d61353-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.756,True,cat:0.756,cats/all/cct__58d61353-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58b821db-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5848,True,cat:0.585,cats/all/cct__58b821db-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58df6a0e-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7821,True,cat:0.782,cats/all/cct__58df6a0e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586e2dea-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7874,True,cat:0.787,cats/all/cct__586e2dea-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59fae430-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7632,True,cat:0.763,cats/all/cct__59fae430-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587b7cfc-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7668,True,cat:0.767,cats/all/cct__587b7cfc-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59ef8ea5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7711,True,cat:0.771,cats/all/cct__59ef8ea5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59b48522-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.767,True,cat:0.767,cats/all/cct__59b48522-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a2af614-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.769,True,cat:0.769,cats/all/cct__5a2af614-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5965ab07-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7296,True,cat:0.730,cats/all/cct__5965ab07-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5910498b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7774,True,cat:0.777,cats/all/cct__5910498b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__591fd302-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7656,True,cat:0.766,cats/all/cct__591fd302-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5900a356-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7706,True,cat:0.771,cats/all/cct__5900a356-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59341b0e-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7381,True,cat:0.738,cats/all/cct__59341b0e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5906f2cb-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7674,True,cat:0.767,cats/all/cct__5906f2cb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58eac918-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7704,True,cat:0.770; cat:0.156,cats/all/cct__58eac918-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d47f2b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7529,True,cat:0.753,cats/all/cct__58d47f2b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59ffbaf8-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7457,True,cat:0.746,cats/all/cct__59ffbaf8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59104979-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7483,True,cat:0.748,cats/all/cct__59104979-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59f79a6c-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7373,True,cat:0.737,cats/all/cct__59f79a6c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__591807ed-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7604,True,cat:0.760,cats/all/cct__591807ed-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58aa5869-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7704,True,cat:0.770,cats/all/cct__58aa5869-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58678dea-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7279,True,cat:0.728,cats/all/cct__58678dea-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59b93a69-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7368,True,cat:0.737,cats/all/cct__59b93a69-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58dabf7f-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7778,True,cat:0.778,cats/all/cct__58dabf7f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59341bd3-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6829,True,cat:0.683; opossum:0.101; opossum:0.053,cats/all/cct__59341bd3-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5995ad98-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7307,True,cat:0.731,cats/all/cct__5995ad98-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59247ad4-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7481,True,cat:0.748,cats/all/cct__59247ad4-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592ac0fe-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.747,True,cat:0.747,cats/all/cct__592ac0fe-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58732cfa-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7227,True,cat:0.723; other_animal:0.176,cats/all/cct__58732cfa-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5860eeeb-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6714,True,cat:0.671; other_animal:0.068,cats/all/cct__5860eeeb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59023774-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7226,True,cat:0.723,cats/all/cct__59023774-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__589cb454-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7415,True,cat:0.742,cats/all/cct__589cb454-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__593ef4f2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6961,True,cat:0.696,cats/all/cct__593ef4f2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58adc1e9-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6956,True,cat:0.696; cat:0.082,cats/all/cct__58adc1e9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588f67be-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7748,True,cat:0.775,cats/all/cct__588f67be-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cfcbff-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7384,True,cat:0.738,cats/all/cct__58cfcbff-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58fd7af7-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7063,True,cat:0.706,cats/all/cct__58fd7af7-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d47c44-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7117,True,cat:0.712,cats/all/cct__58d47c44-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59167be7-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7249,True,cat:0.725,cats/all/cct__59167be7-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__590d2e1b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7436,True,cat:0.744,cats/all/cct__590d2e1b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59341b29-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7445,True,cat:0.744,cats/all/cct__59341b29-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59929409-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6085,True,cat:0.609; opossum:0.367; opossum:0.059,cats/all/cct__59929409-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586c869f-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7397,True,cat:0.740,cats/all/cct__586c869f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586fdeb5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7551,True,cat:0.755,cats/all/cct__586fdeb5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d7a180-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7612,True,cat:0.761,cats/all/cct__58d7a180-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58e939d4-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6991,True,cat:0.699,cats/all/cct__58e939d4-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__590ebc21-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6767,True,cat:0.677,cats/all/cct__590ebc21-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__589e669a-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7135,True,cat:0.713,cats/all/cct__589e669a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a1fe91d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.715,True,cat:0.715; opossum:0.074,cats/all/cct__5a1fe91d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__585c0609-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7392,True,cat:0.739,cats/all/cct__585c0609-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5858c1bc-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7074,True,cat:0.707,cats/all/cct__5858c1bc-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5887191c-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6745,True,cat:0.674,cats/all/cct__5887191c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587b7d07-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6689,True,cat:0.669,cats/all/cct__587b7d07-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58c036fb-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5753,True,cat:0.575; raccoon:0.090,cats/all/cct__58c036fb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__589cb24b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7266,True,cat:0.727,cats/all/cct__589cb24b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cfcc8b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6729,True,cat:0.673,cats/all/cct__58cfcc8b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59328d59-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6803,True,cat:0.680,cats/all/cct__59328d59-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58823ecb-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6438,True,cat:0.644; other_animal:0.359,cats/all/cct__58823ecb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58946054-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6799,True,cat:0.680,cats/all/cct__58946054-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588dbc6a-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7486,True,cat:0.749; raccoon:0.195,cats/all/cct__588dbc6a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59eab9d2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,opossum:0.716; cat:0.427,cats/all/cct__59eab9d2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a1308d3-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7096,True,cat:0.710; opossum:0.413,cats/all/cct__5a1308d3-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59408292-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.547,True,cat:0.547; other_animal:0.096,cats/all/cct__59408292-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586ae183-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6831,True,cat:0.683,cats/all/cct__586ae183-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58693721-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6742,True,cat:0.674,cats/all/cct__58693721-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592de440-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5143,True,cat:0.514; other_animal:0.468; opossum:0.065,cats/all/cct__592de440-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58bb89f7-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7424,True,cat:0.742,cats/all/cct__58bb89f7-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59bac9d8-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6642,True,cat:0.664,cats/all/cct__59bac9d8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59136713-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6696,True,cat:0.670,cats/all/cct__59136713-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588c12e4-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6533,True,cat:0.653,cats/all/cct__588c12e4-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58871997-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6373,True,cat:0.637,cats/all/cct__58871997-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__593d6779-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6268,True,cat:0.627,cats/all/cct__593d6779-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59bca475-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6477,True,cat:0.648,cats/all/cct__59bca475-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586fdd84-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.64,True,cat:0.640; other_animal:0.068,cats/all/cct__586fdd84-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5883e995-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4396,True,cat:0.440; other_animal:0.376,cats/all/cct__5883e995-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f5b127-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5648,True,cat:0.565; raccoon:0.116,cats/all/cct__58f5b127-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58693541-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5986,True,cat:0.599,cats/all/cct__58693541-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592abfaf-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6527,True,cat:0.653,cats/all/cct__592abfaf-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cb1205-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6003,True,cat:0.600,cats/all/cct__58cb1205-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59b2ebdf-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4926,True,cat:0.493; raccoon:0.129; cat:0.069; cat:0.054,cats/all/cct__59b2ebdf-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__591e4283-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4275,True,cat:0.427; other_animal:0.155; raccoon:0.073,cats/all/cct__591e4283-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58c34ddb-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7596,True,cat:0.760,cats/all/cct__58c34ddb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58c4d902-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6243,True,cat:0.624,cats/all/cct__58c4d902-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58eaca65-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,raccoon:0.788,cats/all/cct__58eaca65-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5883ea9d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,dog:0.494,cats/all/cct__5883ea9d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__585daa87-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7147,True,cat:0.715,cats/all/cct__585daa87-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58a8a3d2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6336,True,cat:0.634,cats/all/cct__58a8a3d2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58b2f066-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6657,True,cat:0.666; opossum:0.134,cats/all/cct__58b2f066-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ec56a2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5839,True,cat:0.584,cats/all/cct__58ec56a2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59023727-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4969,True,cat:0.497,cats/all/cct__59023727-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__589e69b5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6426,True,cat:0.643; raccoon:0.227,cats/all/cct__589e69b5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d2ebd5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6194,True,cat:0.619,cats/all/cct__58d2ebd5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58857d90-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6351,True,cat:0.635; raccoon:0.347,cats/all/cct__58857d90-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586fde22-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,other_animal:0.494; squirrel:0.180,cats/all/cct__586fde22-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58732f1e-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4256,True,cat:0.426,cats/all/cct__58732f1e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59fe2230-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4948,True,cat:0.495; opossum:0.304,cats/all/cct__59fe2230-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59341b8f-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4441,True,cat:0.444; opossum:0.289; opossum:0.105,cats/all/cct__59341b8f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58b9d8a9-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.7228,True,cat:0.723; opossum:0.125; raccoon:0.073,cats/all/cct__58b9d8a9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59c31937-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5674,True,cat:0.567,cats/all/cct__59c31937-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586fdc5d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5157,True,cat:0.516; cat:0.285; opossum:0.235,cats/all/cct__586fdc5d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588f6697-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4613,True,cat:0.461,cats/all/cct__588f6697-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5902384d-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4401,True,cat:0.440; dog:0.051,cats/all/cct__5902384d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__596eef8b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4134,True,cat:0.413; opossum:0.174,cats/all/cct__596eef8b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d92ec8-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4623,True,cat:0.462,cats/all/cct__58d92ec8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59421132-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5716,True,cat:0.572; opossum:0.068; cat:0.056,cats/all/cct__59421132-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588a6809-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.6498,True,cat:0.650,cats/all/cct__588a6809-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d47e10-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4838,True,cat:0.484; raccoon:0.082,cats/all/cct__58d47e10-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58df68d2-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.397,True,cat:0.397; raccoon:0.215; opossum:0.085,cats/all/cct__58df68d2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58629260-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4934,True,cat:0.493; other_animal:0.294; dog:0.197,cats/all/cct__58629260-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58b2f017-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.5639,True,cat:0.564; cat:0.167; opossum:0.064,cats/all/cct__58b2f017-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cfcca5-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4174,True,cat:0.417,cats/all/cct__58cfcca5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__585f4cde-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,other_animal:0.652,cats/all/cct__585f4cde-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58adc367-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,cat:0.243; other_animal:0.075; other_animal:0.058; other_animal:0.057,cats/all/cct__58adc367-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ff0e6b-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,raccoon:0.535,cats/all/cct__58ff0e6b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59439d10-23d2-11e8-a6a3-ec086b02610b.jpg,cat,False,0.0,False,squirrel:0.251; other_animal:0.208; other_animal:0.203; cat:0.194,cats/all/cct__59439d10-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59fc7eed-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.4586,True,cat:0.459; opossum:0.169; opossum:0.076; opossum:0.053,cats/all/cct__59fc7eed-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59dc2782-23d2-11e8-a6a3-ec086b02610b.jpg,cat,True,0.3872,True,cat:0.387; opossum:0.349,cats/all/cct__59dc2782-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58a52f76-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8464,False,raccoon:0.846,raccoon/cct__58a52f76-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59292ede-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8457,False,raccoon:0.846,raccoon/cct__59292ede-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59439f06-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8425,False,raccoon:0.843,raccoon/cct__59439f06-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59420fa6-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8317,False,raccoon:0.832,raccoon/cct__59420fa6-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5860eec8-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8316,False,raccoon:0.832,raccoon/cct__5860eec8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5879d27c-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8314,False,raccoon:0.831,raccoon/cct__5879d27c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f29627-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8324,False,raccoon:0.832,raccoon/cct__58f29627-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f42207-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8294,False,raccoon:0.829,raccoon/cct__58f42207-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58aa591e-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8285,False,raccoon:0.829,raccoon/cct__58aa591e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ce3d63-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8283,False,raccoon:0.828,raccoon/cct__58ce3d63-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5865e49b-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8342,False,raccoon:0.834,raccoon/cct__5865e49b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ddd79e-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8265,False,raccoon:0.827,raccoon/cct__58ddd79e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587b7e29-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8344,False,raccoon:0.834,raccoon/cct__587b7e29-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58fbebb9-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8237,False,raccoon:0.824,raccoon/cct__58fbebb9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58d7a13c-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8171,False,raccoon:0.817,raccoon/cct__58d7a13c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58945fbe-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8114,False,raccoon:0.811; raccoon:0.149,raccoon/cct__58945fbe-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5858c249-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8077,False,raccoon:0.808,raccoon/cct__5858c249-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592f7100-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8233,False,raccoon:0.823,raccoon/cct__592f7100-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5888bcbb-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8038,False,raccoon:0.804,raccoon/cct__5888bcbb-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58a0223f-23d2-11e8-a6a3-ec086b02610b.jpg,raccoon,True,0.8011,False,raccoon:0.801,raccoon/cct__58a0223f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59408265-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7786,False,opossum:0.779,opossum/cct__59408265-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59104974-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7633,False,opossum:0.763,opossum/cct__59104974-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59f462d8-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7576,False,opossum:0.758,opossum/cct__59f462d8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58cca694-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7559,False,opossum:0.756,opossum/cct__58cca694-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59e91a51-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7493,False,opossum:0.749,opossum/cct__59e91a51-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58960869-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.728,False,opossum:0.728; opossum:0.056,opossum/cct__58960869-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59c177db-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7391,False,opossum:0.739,opossum/cct__59c177db-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592930cf-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7353,False,opossum:0.735,opossum/cct__592930cf-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__586e2e54-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7301,False,opossum:0.730,opossum/cct__586e2e54-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__599be6e0-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7179,False,opossum:0.718,opossum/cct__599be6e0-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59c99d34-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.704,False,opossum:0.704; opossum:0.310,opossum/cct__59c99d34-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58f5af41-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6976,False,opossum:0.698,opossum/cct__58f5af41-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5976a55f-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6978,False,opossum:0.698,opossum/cct__5976a55f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59341a9e-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6894,False,opossum:0.689,opossum/cct__59341a9e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58ec571c-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6901,False,opossum:0.690,opossum/cct__58ec571c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59b7a6f3-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.7026,False,opossum:0.703,opossum/cct__59b7a6f3-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59d7511d-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6794,False,opossum:0.679,opossum/cct__59d7511d-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a0fd1f5-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6782,False,opossum:0.678,opossum/cct__5a0fd1f5-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5911d7a8-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6833,False,opossum:0.683,opossum/cct__5911d7a8-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a21763e-23d2-11e8-a6a3-ec086b02610b.jpg,opossum,True,0.6741,False,opossum:0.674,opossum/cct__5a21763e-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58678cac-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.7209,False,dog:0.721; dog:0.659; dog:0.477; other_animal:0.236; dog:0.055,dog/cct__58678cac-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a02fc61-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.7839,False,dog:0.784,dog/cct__5a02fc61-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587eecf7-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.7736,False,dog:0.774; dog:0.509; dog:0.184,dog/cct__587eecf7-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__588c12f9-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.7494,False,dog:0.749,dog/cct__588c12f9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__593d678b-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.7478,False,dog:0.748,dog/cct__593d678b-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58adc386-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.6893,False,dog:0.689,dog/cct__58adc386-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__587b7c46-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.6285,False,dog:0.629; cat:0.286; dog:0.169,dog/cct__587b7c46-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__58fd7c23-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.5768,False,dog:0.577; dog:0.539; dog:0.248,dog/cct__58fd7c23-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59cf47e9-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.6131,False,dog:0.613; dog:0.150,dog/cct__59cf47e9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5911d9c6-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.5088,False,dog:0.509; dog:0.459; dog:0.217; dog:0.138,dog/cct__5911d9c6-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__592f70b9-23d2-11e8-a6a3-ec086b02610b.jpg,dog,True,0.5075,False,dog:0.507; dog:0.135; squirrel:0.124; dog:0.071,dog/cct__592f70b9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59adfe94-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8845,False,other_animal:0.884,other_animal/cct__59adfe94-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__594cec7a-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8839,False,other_animal:0.884,other_animal/cct__594cec7a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59d5b844-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8774,False,other_animal:0.877,other_animal/cct__59d5b844-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59ec55a6-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8648,False,other_animal:0.865,other_animal/cct__59ec55a6-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59aadcdf-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8711,False,other_animal:0.871,other_animal/cct__59aadcdf-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__595003f2-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8692,False,other_animal:0.869,other_animal/cct__595003f2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59d0e28f-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8625,False,other_animal:0.862,other_animal/cct__59d0e28f-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59dc2583-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8512,False,other_animal:0.851,other_animal/cct__59dc2583-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59a7bcc9-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8445,False,other_animal:0.845,other_animal/cct__59a7bcc9-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a1caffe-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8554,False,other_animal:0.855; other_animal:0.466,other_animal/cct__5a1caffe-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__5a1641b2-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.846,False,other_animal:0.846,other_animal/cct__5a1641b2-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59cb371a-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8458,False,other_animal:0.846,other_animal/cct__59cb371a-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59bfdfc6-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8456,False,other_animal:0.846,other_animal/cct__59bfdfc6-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__596bd864-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8449,False,other_animal:0.845,other_animal/cct__596bd864-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__596ef14c-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8446,False,other_animal:0.845,other_animal/cct__596ef14c-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59d0e3b4-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8433,False,other_animal:0.843,other_animal/cct__59d0e3b4-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__598f7731-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.838,False,other_animal:0.838,other_animal/cct__598f7731-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59e91be0-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8313,False,other_animal:0.831; other_animal:0.352,other_animal/cct__59e91be0-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59d27d29-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8291,False,other_animal:0.829,other_animal/cct__59d27d29-23d2-11e8-a6a3-ec086b02610b.jpg
+cct__59f4639e-23d2-11e8-a6a3-ec086b02610b.jpg,other_animal,True,0.8274,False,other_animal:0.827,other_animal/cct__59f4639e-23d2-11e8-a6a3-ec086b02610b.jpg
