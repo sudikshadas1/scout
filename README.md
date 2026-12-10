@@ -1,6 +1,6 @@
 # SCOUT: Smart Cat Observation & Unmanned Trap
 
-An edge-AI add-on for humane live traps used in Trap-Neuter-Return (TNR). A camera and a **Raspberry Pi 5** recognize what enters the trap, and the gate closes only for a cat that is fully inside. Everything runs on the Pi, with no Wi-Fi needed.
+An edge-AI add-on for humane live traps used in Trap-Neuter-Return (TNR). A cat detector on a **Raspberry Pi 5** checks each photo, an ultrasonic sensor confirms something is inside the trap, and a servo closes the gate only for a cat. Detection runs on the Pi, with no cloud.
 
 **CS 4605 Mobile & Ubiquitous Computing · Fall 2026 · Group 29**
 Mentor: Christine Taylor · Model team: Sudiksha Das, Henry Poulin · Hardware team: Keshav Sheth, Sowmiyan Nattamai Vijayakumar
@@ -14,10 +14,10 @@ No live animals are trapped this semester.
 | Part | Tested on | Target |
 | --- | --- | --- |
 | Model accuracy | Held-out public camera-trap pictures from unseen locations | **At least 75%** of cats caught (aiming for 80%), **under 5%** of other animals called cats (as low as possible) |
-| Trap trials | Staged with props (stuffed animals, tablet photos) | Gate closes for cat props and stays open for non-cat props, decision < 5 s, never reports "cat in trap" while the cat is in the doorway |
-| Compute | The Raspberry Pi 5 itself, no Wi-Fi or outside computing | Camera-to-decision time under 5 s (aim under 2 s) |
+| Gate trials | Uploaded photos plus a test target placed in the trap (no live animals) | Correct gate action in at least 45 of 50 trials, and never closes with an animal in the doorway |
+| Compute | The Raspberry Pi 5 itself, no outside computing | Photo-to-decision time under 5 s |
 
-Prop footage checks the camera, zones, vote and gate. It is not used to report accuracy.
+Gate trials check the detector, ultrasonic sensor and servo together. They are not used to report model accuracy.
 
 ## Model freeze and readiness
 
@@ -34,38 +34,49 @@ These single-frame scores use the same 500 public validation pictures from unsee
 
 Start with the [PACE-to-Pi handoff](#deploy-and-integrate-on-raspberry-pi-5).
 
-## How it works
+## Prototype hardware
+
+| Part | Model | Role |
+| --- | --- | --- |
+| Trap | SVOPES 31 in. galvanized live animal trap (humane, iron) | Gate the system closes |
+| Computer | Raspberry Pi 5, USB-C wall adapter | Runs the E1b detector (NCNN, 416 px) and controls the gate |
+| Presence sensor | HC-SR04 ultrasonic, 2 GPIO pins | Mounted along the bottom edge toward the back; reads a target within 12 cm |
+| Actuator | 20 kg DSSERVO digital servo | Mounted near the gate; sweeps from -90° to 0° to pull the gate trigger |
+| Buttons | 2 push buttons | Arm and disarm |
+| Wiring | Breadboards and jumper wires | GPIO assignments: see the wiring diagram (report Appendix B) |
+| Network | Personal hotspot | A laptop on the same hotspot sends photos to the Pi over SSH |
+
+The Pi camera is mounted but **not used as demo input**: its images were visibly worse than the training photos and detection was unreliable, so the demo uses uploaded photo files. The PIR sensor, pressure plate and status LEDs from the original plan were dropped.
+
+## How it works (demo)
 
 ```mermaid
 flowchart LR
-    PIR[PIR motion sensor] -->|wake| CAM[Pi Camera Module 3<br/>Wide NoIR]
-    CAM -->|frame| DET[Detector<br/>YOLO26n, NCNN]
-    DET -->|boxes + classes| AGG[Vision aggregator<br/>K-of-N vote, zones]
-    AGG -->|VisionReport| GATE[Gate controller]
-    PLATE[Pressure plate] --> GATE
-    GATE -->|CLOSE / KEEP_OPEN| SERVO[Gate servo]
-    GATE --> LED[Status LEDs / alerts]
-
-    subgraph Model team
-      DET
-      AGG
-    end
-    subgraph Hardware team
-      PIR
-      CAM
-      PLATE
-      GATE
-      SERVO
-      LED
-    end
+    ARM[Arm button] --> WAIT[Pi waits for a photo]
+    LAPTOP[Laptop, SSH upload] -->|photo| DET[E1b detector<br/>YOLO26n, NCNN, 416 px]
+    WAIT --> DET
+    DET -->|cat| US[Poll ultrasonic<br/>for 20 s]
+    DET -->|not a cat| OPEN[Gate stays open]
+    US -->|target within 12 cm| SERVO[Servo closes gate]
+    US -->|no target| OPEN
+    DISARM[Disarm button] -.->|cancels at any time| OPEN
 ```
 
-1. **Wake:** the PIR sensor detects motion and the running camera supplies frames to the inference loop, capped at 5 fps by default.
-2. **Detect:** YOLO labels each animal as cat, raccoon, opossum, squirrel, dog, other animal or person.
-3. **Vote:** the filter drops a weaker label for overlapping boxes when the confidence gap is at least 0.10. Close calls retain both labels. A cat box adds a vote when its bottom edge is inside the trap zone. A detection in the doorway clears the vote history. Three votes in the last five frames are required to report a cat inside.
-4. **Decide:** the gate controller combines the vision report, the pressure plate and its safety rules (non-cat cooldown, doorway check, faults).
+1. **Set:** the operator opens and latches the gate, then presses **arm**. The Pi waits for a photo.
+2. **Detect:** a laptop uploads a photo over SSH. E1b labels it cat or non-cat using the frozen cutoffs (cat 0.35, other classes 0.50); a confident non-cat in the same photo vetoes a cat.
+3. **Confirm:** after a cat, the Pi polls the ultrasonic sensor for 20 s. A target within 12 cm makes the servo close the gate. No target means the cat did not fully enter, so the gate stays open and the Pi waits for the next photo.
+4. **Non-cat:** the Pi skips the ultrasonic check, so the gate stays open even if the animal is inside.
+5. **Disarm:** pressing **disarm** cancels photo waiting or ultrasonic polling and blocks the servo, so the gate cannot trigger while someone handles the trap.
 
-Vote, cutoffs and zones are set in `edge/vision_config.json`.
+> **Demo code:** the Pi demo script (ultrasonic, servo and buttons) is not in this repo yet. Keshav and Sowmiyan: add it under `edge/` and update this section with its file name and run command.
+
+### Camera pipeline in the repo (not used in the demo)
+
+`edge/vision.py`, `edge/gate.py` and `edge/run_trap.py` implement the full live-camera design, which still photos could not test:
+
+- **Vote:** a cat box adds a vote only when its bottom edge is inside the trap zone; any animal in the doorway zone clears the vote; 3 of the last 5 frames must qualify. The zones in `edge/vision_config.json` are placeholders, never calibrated to a mounted camera.
+- **Gate rules:** a non-cat starts a 10 s cooldown, and a vision fault holds the gate open.
+- **Presence input:** `GateController` still names its second sensor `plate_pressed` (from the old pressure-plate plan). The ultrasonic reading ("target within 12 cm") is what fills that input in the current hardware.
 
 ### Who owns what
 
@@ -77,7 +88,7 @@ The model team **reports observations**; the hardware team **decides actions**.
 | Cat really in trap? Doorway? Non-cat? | Model | `edge/vision.py` `VisionAggregator` |
 | Trap and doorway zones | Both | `edge/vision_config.json` (`edge/draw_zones.py`) |
 | Close the gate now? | Hardware | `edge/gate.py` `GateController` |
-| Servo, LEDs, PIR, plate, power | Hardware | `edge/run_trap.py` |
+| Servo, ultrasonic sensor, buttons, power | Hardware | Pi demo script (not yet in repo); `edge/run_trap.py` for the camera pipeline |
 
 ### Interface
 
@@ -100,12 +111,12 @@ if status.command == Command.CLOSE:
 
 ### Test without a model
 
-`edge/stub.py` sends fake detections through the real vision and gate code. Each token is one frame: `c` cat in trap, `d` cat in doorway, `r` raccoon, `o` opossum, `n` nothing, `f` fault, `p` cat with plate pressed.
+`edge/stub.py` sends fake detections through the real vision and gate code. Each token is one frame: `c` cat in trap, `d` cat in doorway, `r` raccoon, `o` opossum, `n` nothing, `f` fault, `p` cat with the presence sensor triggered (ultrasonic target; flag still named `--plate`).
 
 ```bash
 python -m edge.stub --script c,c,c,c,c            # closes on frame 3
 python -m edge.stub --script c,c,r,c,c            # raccoon -> cooldown, stays open
-python -m edge.stub --script c,c,c,c,p --plate    # closes only when plate pressed
+python -m edge.stub --script c,c,c,c,p --plate    # closes only when the presence sensor fires
 python -m edge.stub --interactive
 python -m edge.stub --trials 50                   # 50 simulated trials
 ```
@@ -200,9 +211,9 @@ results/     one folder per run (metrics kept, weights git-ignored)
    python -m edge.bench --model best_ncnn_model --imgsz 416 --runs 200 --out results/pi5_bench_416.csv
    ```
 
-   If the camera or export fails here, resolve that before connecting the actuator. Record median and p95 total frame time. The benchmark does not measure physical plate or servo response, so record the actual decision time during staged trials.
+   If the export fails here, resolve that before connecting the actuator. Record median and p95 total frame time. The benchmark does not measure ultrasonic or servo response, so record the photo-to-gate time during gate trials.
 
-2. Wire and verify `pir_motion()`, `plate_pressed()` and `apply(status)` in `edge/run_trap.py`. The checked-in plate hook returns false and the actuator hook only logs. Capture `mounted_camera.jpg` from the mounted camera and draw the zones in a graphical session. If using a laptop for zone drawing, copy the updated `edge/vision_config.json` back to the Pi checkout. Keep the frozen cutoffs and vote.
+2. For the camera pipeline only: wire `plate_pressed()` to the ultrasonic reading (target within 12 cm) and `apply(status)` to the servo in `edge/run_trap.py`. The checked-in presence hook returns false and the actuator hook only logs; `pir_motion()` is unused because the PIR sensor was dropped. Capture `mounted_camera.jpg` from the mounted camera and draw the zones in a graphical session. If using a laptop for zone drawing, copy the updated `edge/vision_config.json` back to the Pi checkout. Keep the frozen cutoffs and vote.
 
    ```bash
    python -m edge.draw_zones --image mounted_camera.jpg
@@ -212,7 +223,7 @@ results/     one folder per run (metrics kept, weights git-ignored)
 
 3. Rehearse and record a backup at 416. Run the [50 staged trials](https://docs.google.com/document/d/1BFhBik9DCZgdWnCy8yDcnWfe-6-JuTAZf1hQFuI_Fq8/edit?tab=t.9ygp2yxxmqa6) and report the actual count. Target at least 90% correct gate actions, zero doorway reports of a cat inside, and a decision under five seconds.
 
-4. **Optional mounted comparison.** If 640 is ready without delaying the demo, stop the 416 session and run these commands from the same Pi checkout with the camera, zones, lighting, photos and plate conditions fixed.
+4. **Optional mounted comparison.** If 640 is ready without delaying the demo, stop the 416 session and run these commands from the same Pi checkout with the camera, zones, lighting, photos and ultrasonic target fixed.
 
    ```bash
    tar -xzf e1b-640-ncnn.tar.gz
